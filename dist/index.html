@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Cre8TechIN — Immersive 3D Storytelling Experience</title>
+  <meta name="description" content="Cre8TechIN: A 12-chapter, scroll-driven 3D web experience guiding visitors from curiosity to creation, belonging, proof, and enrollment.">
+  <meta name="theme-color" content="#101110">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <link rel="preload" href="./assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Persistent Single WebGL Canvas -->
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+  <!-- Graceful Static Fallback Layer (visible when WebGL is unavailable or reduced motion active) -->
+  <div class="webgl-fallback" aria-hidden="true">
+    <div class="fallback-orb fallback-orb--primary"></div>
+    <div class="fallback-orb fallback-orb--secondary"></div>
+    <div class="fallback-grid"></div>
+  </div>
+
+  <!-- Minimal Fixed Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#chapter-01" class="brand-mark" aria-label="Cre8TechIN — Return to Chapter 01">
+        <span class="brand-mark__emblem" aria-hidden="true"></span>
+        <span class="brand-mark__text">Cre8TechIN</span>
+      </a>
+
+      <div class="header-status" aria-hidden="true">
+        <span class="header-status__index" id="header-chapter-index">01 / 12</span>
+        <span class="header-status__divider"></span>
+        <span class="header-status__stage" id="header-chapter-stage">Curiosity</span>
+      </div>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="btn-ghost"
+          id="open-chapters-btn"
+          aria-haspopup="dialog"
+          aria-controls="chapter-nav-dialog"
+        >
+          <span class="btn-ghost__bars" aria-hidden="true">
+            <span></span><span></span>
+          </span>
+          <span>Chapters</span>
+        </button>
+        <a href="#chapter-12" class="btn-header-cta">Explore</a>
+      </div>
+    </div>
+    <div class="mobile-progress-bar" aria-hidden="true">
+      <div class="mobile-progress-bar__fill" id="mobile-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Subtle Right-Edge Vertical Scroll Progress Rail -->
+  <aside class="progress-rail" aria-label="Story chapter progress">
+    <div class="progress-rail__track" aria-hidden="true">
+      <div class="progress-rail__fill" id="progress-rail-fill"></div>
+    </div>
+    <ol class="progress-rail__dots" id="progress-rail-dots">
+      <li><a href="#chapter-01" class="rail-dot is-active" data-chapter-link="1" aria-label="Chapter 01: The Arrival"><span class="rail-dot__tooltip">01 The Arrival</span></a></li>
+      <li><a href="#chapter-02" class="rail-dot" data-chapter-link="2" aria-label="Chapter 02: The Spark"><span class="rail-dot__tooltip">02 The Spark</span></a></li>
+      <li><a href="#chapter-03" class="rail-dot" data-chapter-link="3" aria-label="Chapter 03: Break the Ordinary"><span class="rail-dot__tooltip">03 Break the Ordinary</span></a></li>
+      <li><a href="#chapter-04" class="rail-dot" data-chapter-link="4" aria-label="Chapter 04: The Creative Process"><span class="rail-dot__tooltip">04 The Creative Process</span></a></li>
+      <li><a href="#chapter-05" class="rail-dot" data-chapter-link="5" aria-label="Chapter 05: From Concept to Creation"><span class="rail-dot__tooltip">05 Concept to Creation</span></a></li>
+      <li><a href="#chapter-06" class="rail-dot" data-chapter-link="6" aria-label="Chapter 06: The Workshop"><span class="rail-dot__tooltip">06 The Workshop</span></a></li>
+      <li><a href="#chapter-07" class="rail-dot" data-chapter-link="7" aria-label="Chapter 07: Find Your People"><span class="rail-dot__tooltip">07 Find Your People</span></a></li>
+      <li><a href="#chapter-08" class="rail-dot" data-chapter-link="8" aria-label="Chapter 08: Your Creative Identity"><span class="rail-dot__tooltip">08 Creative Identity</span></a></li>
+      <li><a href="#chapter-09" class="rail-dot" data-chapter-link="9" aria-label="Chapter 09: Work That Speaks"><span class="rail-dot__tooltip">09 Work That Speaks</span></a></li>
+      <li><a href="#chapter-10" class="rail-dot" data-chapter-link="10" aria-label="Chapter 10: The Impact"><span class="rail-dot__tooltip">10 The Impact</span></a></li>
+      <li><a href="#chapter-11" class="rail-dot" data-chapter-link="11" aria-label="Chapter 11: Your Next Chapter"><span class="rail-dot__tooltip">11 Your Next Chapter</span></a></li>
+      <li><a href="#chapter-12" class="rail-dot" data-chapter-link="12" aria-label="Chapter 12: Begin Creating"><span class="rail-dot__tooltip">12 Begin Creating</span></a></li>
+    </ol>
+  </aside>
+
+  <!-- Main 12-Chapter Narrative -->
+  <main id="main-content" class="story-main">
+
+    <!-- CHAPTER 01 — THE ARRIVAL -->
+    <section
+      id="chapter-01"
+      class="chapter chapter--arrival"
+      data-chapter="1"
+      data-title="The Arrival"
+      data-stage="Curiosity"
+      aria-labelledby="ch01-title"
+    >
+      <div class="chapter-inner chapter-inner--hero">
+        <div class="hero-copy">
+          <div class="chapter-meta hero-reveal">
+            <span class="chapter-num">Chapter 01</span>
+            <span class="chapter-stage">Curiosity</span>
+          </div>
+          <h1 id="ch01-title" class="hero-headline hero-reveal">
+            <span class="headline-line">CRE8</span>
+            <span class="headline-line headline-line--gold">THE FUTURE.</span>
+          </h1>
+          <p class="hero-subtitle hero-reveal">
+            Where curiosity becomes creation. An interactive 12-chapter journey into intentional making, spatial craft, and collaborative imagination.
+          </p>
+          <div class="hero-cta-row hero-reveal">
+            <a href="#chapter-02" class="btn-primary">
+              <span>Begin the Journey</span>
+              <span class="btn-arrow" aria-hidden="true">&#8595;</span>
+            </a>
+            <button type="button" class="btn-link" id="hero-index-btn">View All 12 Chapters</button>
+          </div>
+        </div>
+
+        <div class="scroll-indicator" aria-hidden="true">
+          <span class="scroll-indicator__label">Scroll to explore</span>
+          <span class="scroll-indicator__line"><span></span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02 — THE SPARK -->
+    <section
+      id="chapter-02"
+      class="chapter chapter--spark"
+      data-chapter="2"
+      data-title="The Spark"
+      data-stage="Curiosity"
+      aria-labelledby="ch02-title"
+    >
+      <div class="chapter-inner chapter-inner--spark">
+        <div class="spark-spacer" aria-hidden="true"></div>
+        <div class="spark-editorial">
+          <div class="chapter-meta reveal-up">
+            <span class="chapter-num">Chapter 02</span>
+            <span class="chapter-stage">Curiosity</span>
+          </div>
+          <h2 id="ch02-title" class="chapter-headline reveal-up">
+            EVERYTHING BEGINS WITH A QUESTION.
+          </h2>
+          <p class="chapter-lead reveal-up">
+            Before form, before code, before craft—there is a quiet moment of wonder. One unanswered question sparks a second, drawing luminous lines between unfamiliar ideas.
+          </p>
+          <ul class="keyword-cluster" aria-label="Foundational creative verbs">
+            <li class="keyword-pill">Question</li>
+            <li class="keyword-pill">Observe</li>
+            <li class="keyword-pill">Connect</li>
+            <li class="keyword-pill">Imagine</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03 — BREAK THE ORDINARY -->
+    <section
+      id="chapter-03"
+      class="chapter chapter--break"
+      data-chapter="3"
+      data-title="Break the Ordinary"
+      data-stage="Curiosity to Creation"
+      aria-labelledby="ch03-title"
+    >
+      <div class="chapter-inner chapter-inner--split">
+        <div class="split-content">
+          <div class="chapter-meta reveal-up">
+            <span class="chapter-num">Chapter 03</span>
+            <span class="chapter-stage">Curiosity &rarr; Creation</span>
+          </div>
+          <h2 id="ch03-title" class="chapter-headline reveal-up">
+            THINK BEYOND THE EXPECTED.
+          </h2>
+          <p class="chapter-lead reveal-up">
+            Creative momentum arrives when rigid assumptions fracture into open possibilities—reorganizing familiar fragments into new architecture.
+          </p>
+          <dl class="shift-list">
+            <div class="shift-item reveal-up">
+              <dt>01 / Convention &rarr; Inquiry</dt>
+              <dd>Replace passive consumption with deliberate experimentation.</dd>
+            </div>
+            <div class="shift-item reveal-up">
+              <dt>02 / Fragment &rarr; Structure</dt>
+              <dd>Turn isolated sketches and prototypes into coherent systems.</dd>
+            </div>
+            <div class="shift-item reveal-up">
+              <dt>03 / Routine &rarr; Invention</dt>
+              <dd>Challenge default templates to build work with unmistakable intent.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="split-stage-frame" aria-hidden="true">
+          <div class="stage-reticle">
+            <span class="reticle-corner reticle-corner--tl"></span>
+            <span class="reticle-corner reticle-corner--tr"></span>
+            <span class="reticle-corner reticle-corner--bl"></span>
+            <span class="reticle-corner reticle-corner--br"></span>
+            <span class="reticle-caption">Spatial Reconfiguration / 03</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04 — THE CREATIVE PROCESS -->
+    <section
+      id="chapter-04"
+      class="chapter chapter--process"
+      data-chapter="4"
+      data-title="The Creative Process"
+      data-stage="Creation"
+      aria-labelledby="ch04-title"
+    >
+      <div class="chapter-inner chapter-inner--process">
+        <div class="process-stage-spacer" aria-hidden="true">
+          <span class="stage-caption-float">Scroll-driven assembly &bull; 04</span>
+        </div>
+
+        <div class="process-content">
+          <div class="chapter-meta reveal-up">
+            <span class="chapter-num">Chapter 04</span>
+            <span class="chapter-stage">Creation</span>
+          </div>
+          <h2 id="ch04-title" class="chapter-headline reveal-up">
+            IDEAS ARE MEANT TO BE BUILT.
+          </h2>
+          <p class="chapter-lead reveal-up">
+            Thought gains weight when each component locks into place. Explore an illustrative creative rhythm from first spark to finished artifact.
+          </p>
+          <p class="placeholder-note reveal-up">
+            Conceptual narrative stages shown below are illustrative and editable—not an official Cre8TechIN curriculum claim.
+          </p>
+
+          <ol class="process-steps" id="process-steps-list">
+            <li class="process-step is-active" data-step="0">
+              <span class="process-step__num">01</span>
+              <div class="process-step__body">
+                <h3>Discover</h3>
+                <p>Investigate constraints, frame the core question, and gather raw inspiration.</p>
+              </div>
+            </li>
+            <li class="process-step" data-step="1">
+              <span class="process-step__num">02</span>
+              <div class="process-step__body">
+                <h3>Experiment</h3>
+                <p>Test spatial ideas, materials, and interactions without fear of early rough edges.</p>
+              </div>
+            </li>
+            <li class="process-step" data-step="2">
+              <span class="process-step__num">03</span>
+              <div class="process-step__body">
+                <h3>Build</h3>
+                <p>Assemble structural layers, visual hierarchy, and responsive engineering into reality.</p>
+              </div>
+            </li>
+            <li class="process-step" data-step="3">
+              <span class="process-step__num">04</span>
+              <div class="process-step__body">
+                <h3>Refine</h3>
+                <p>Calibrate timing, contrast, and accessibility until every detail feels effortless.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05 — FROM CONCEPT TO CREATION -->
+    <section
+      id="chapter-05"
+      class="chapter chapter--artifacts"
+      data-chapter="5"
+      data-title="From Concept to Creation"
+      data-stage="Creation"
+      aria-labelledby="ch05-title"
+    >
+      <div class="chapter-inner">
+        <div class="chapter-header-row">
+          <div>
+            <div class="chapter-meta reveal-up">
+              <span class="chapter-num">Chapter 05</span>
+              <span class="chapter-stage">Creation</span>
+            </div>
+            <h2 id="ch05-title" class="chapter-headline reveal-up">
+              IMAGINE IT. MAKE IT REAL.
+            </h2>
+          </div>
+          <p class="chapter-lead chapter-lead--compact reveal-up">
+            Tangible artifacts emerge when curiosity meets craft. Select any illustrative concept example below to inspect its design anatomy.
+          </p>
+        </div>
+
+        <p class="placeholder-note reveal-up">
+          Illustrative Demo Concepts: The items below are fictional example artifacts provided as editable placeholders until official Cre8TechIN projects are supplied.
+        </p>
+
+        <div class="artifact-grid" data-css3d-group>
+          <article class="artifact-card css3d-card reveal-up">
+            <div class="artifact-card__inner">
+              <div class="artifact-card__top">
+                <span class="tag-pill">Example Study &bull; Spatial UI</span>
+                <span class="artifact-card__index">A-01</span>
+              </div>
+              <div class="artifact-card__visual" aria-hidden="true">
+                <div class="geo-glyph geo-glyph--rings"></div>
+              </div>
+              <h3 class="artifact-card__title">Kinetic Wayfinder</h3>
+              <p class="artifact-card__desc">
+                A fictional study exploring how scroll velocity and depth cues guide orientation inside complex digital narratives.
+              </p>
+              <button
+                type="button"
+                class="btn-card-action"
+                data-dialog-type="artifact"
+                data-dialog-id="kinetic-wayfinder"
+              >
+                <span>Inspect Concept</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="artifact-card css3d-card reveal-up">
+            <div class="artifact-card__inner">
+              <div class="artifact-card__top">
+                <span class="tag-pill">Example Study &bull; Interactive Lab</span>
+                <span class="artifact-card__index">A-02</span>
+              </div>
+              <div class="artifact-card__visual" aria-hidden="true">
+                <div class="geo-glyph geo-glyph--prism"></div>
+              </div>
+              <h3 class="artifact-card__title">Harmonic Lattice</h3>
+              <p class="artifact-card__desc">
+                An illustrative prototype modeling modular node relationships with zero-dependency WebGL geometry and semantic HTML overlays.
+              </p>
+              <button
+                type="button"
+                class="btn-card-action"
+                data-dialog-type="artifact"
+                data-dialog-id="harmonic-lattice"
+              >
+                <span>Inspect Concept</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="artifact-card css3d-card reveal-up">
+            <div class="artifact-card__inner">
+              <div class="artifact-card__top">
+                <span class="tag-pill">Example Study &bull; Editorial Tool</span>
+                <span class="artifact-card__index">A-03</span>
+              </div>
+              <div class="artifact-card__visual" aria-hidden="true">
+                <div class="geo-glyph geo-glyph--frame"></div>
+              </div>
+              <h3 class="artifact-card__title">Chronicle Engine</h3>
+              <p class="artifact-card__desc">
+                A conceptual storytelling system pairing variable editorial typography with keyboard-first accessible dialog inspection.
+              </p>
+              <button
+                type="button"
+                class="btn-card-action"
+                data-dialog-type="artifact"
+                data-dialog-id="chronicle-engine"
+              >
+                <span>Inspect Concept</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 06 — THE WORKSHOP -->
+    <section
+      id="chapter-06"
+      class="chapter chapter--workshop"
+      data-chapter="6"
+      data-title="The Workshop"
+      data-stage="Creation"
+      aria-labelledby="ch06-title"
+    >
+      <div class="chapter-inner chapter-inner--workshop">
+        <div class="workshop-top reveal-up">
+          <div class="chapter-meta">
+            <span class="chapter-num">Chapter 06</span>
+            <span class="chapter-stage">Creation</span>
+          </div>
+          <h2 id="ch06-title" class="chapter-headline chapter-headline--wide">
+            CREATE WITHOUT LIMITS.
+          </h2>
+        </div>
+
+        <div class="workshop-middle" aria-hidden="true">
+          <span class="workshop-orbit-label">Procedural Instruments &amp; Spatial Prototyping</span>
+        </div>
+
+        <div class="workshop-bottom">
+          <div class="workshop-note reveal-up">
+            <h3>Hands-On Iteration</h3>
+            <p>
+              Every breakthrough begins as a working sketch—testing proportions, lighting, and interaction directly in the browser.
+            </p>
+          </div>
+          <div class="workshop-note reveal-up">
+            <h3>Crafted Constraints</h3>
+            <p>
+              Lightweight procedural geometry and disciplined typographic systems keep experimentation fast, fluid, and expressive.
+            </p>
+          </div>
+          <div class="workshop-note reveal-up">
+            <h3>Open Exploration</h3>
+            <p>
+              Space to test unfamiliar combinations until complex technology feels intuitive and human.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 07 — FIND YOUR PEOPLE -->
+    <section
+      id="chapter-07"
+      class="chapter chapter--belonging"
+      data-chapter="7"
+      data-title="Find Your People"
+      data-stage="Belonging"
+      aria-labelledby="ch07-title"
+    >
+      <div class="chapter-inner chapter-inner--belonging">
+        <div class="belonging-header">
+          <div class="chapter-meta reveal-up">
+            <span class="chapter-num">Chapter 07</span>
+            <span class="chapter-stage">Belonging</span>
+          </div>
+          <h2 id="ch07-title" class="chapter-headline reveal-up">
+            GREAT IDEAS GROW TOGETHER.
+          </h2>
+          <p class="chapter-lead reveal-up">
+            Individual sparks gain momentum when they intersect. Around shared curiosity, solitary experiments evolve into collective culture.
+          </p>
+        </div>
+
+        <div class="belonging-stage-gap" aria-hidden="true"></div>
+
+        <div class="community-pillars">
+          <div class="pillar reveal-up">
+            <span class="pillar__code">I.</span>
+            <h3>Shared Inquiry</h3>
+            <p>Conceptual space where questions are welcomed and half-formed prototypes spark conversation.</p>
+          </div>
+          <div class="pillar reveal-up">
+            <span class="pillar__code">II.</span>
+            <h3>Cross-Disciplinary Craft</h3>
+            <p>Designers, engineers, and storytellers bridging disciplines to solve richer problems together.</p>
+          </div>
+          <div class="pillar reveal-up">
+            <span class="pillar__code">III.</span>
+            <h3>Collective Momentum</h3>
+            <p>Encouragement and thoughtful critique that transform hesitation into confident execution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 08 — YOUR CREATIVE IDENTITY -->
+    <section
+      id="chapter-08"
+      class="chapter chapter--identity"
+      data-chapter="8"
+      data-title="Your Creative Identity"
+      data-stage="Belonging"
+      aria-labelledby="ch08-title"
+    >
+      <div class="chapter-inner">
+        <div class="chapter-header-row">
+          <div>
+            <div class="chapter-meta reveal-up">
+              <span class="chapter-num">Chapter 08</span>
+              <span class="chapter-stage">Belonging</span>
+            </div>
+            <h2 id="ch08-title" class="chapter-headline reveal-up">
+              BRING YOUR PERSPECTIVE.
+            </h2>
+          </div>
+          <p class="chapter-lead chapter-lead--compact reveal-up">
+            No two makers approach a challenge identically. Explore four illustrative creative mindsets—each accessible via keyboard or pointer.
+          </p>
+        </div>
+
+        <p class="placeholder-note reveal-up">
+          Illustrative Themes: These four archetypes represent conceptual creative perspectives rather than formal program tracks.
+        </p>
+
+        <div class="identity-grid" data-css3d-group>
+          <article class="identity-card css3d-card reveal-up">
+            <div class="identity-card__surface">
+              <span class="identity-card__num">01</span>
+              <h3 class="identity-card__title">Explorer</h3>
+              <p class="identity-card__summary">Drawn to uncharted questions, emerging tools, and unexpected intersections.</p>
+              <button
+                type="button"
+                class="btn-card-action"
+                data-dialog-type="identity"
+                data-dialog-id="explorer"
+              >
+                <span>Read Perspective</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="identity-card css3d-card reveal-up">
+            <div class="identity-card__surface">
+              <span class="identity-card__num">02</span>
+              <h3 class="identity-card__title">Builder</h3>
+              <p class="identity-card__summary">Energized by turning abstract architecture into resilient, working systems.</p>
+              <button
+                type="button"
+                class="btn-card-action"
+                data-dialog-type="identity"
+                data-dialog-id="builder"
+              >
+                <span>Read Perspective</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="identity-card css3d-card reveal-up">
+            <div class="identity-card__surface">
+              <span class="identity-card__num">03</span>
+              <h3 class="identity-card__title">Designer</h3>
+              <p class="identity-card__summary">Shaping rhythm, clarity, emotion, and visual craft across every touchpoint.</p>
+              <button
+                type="button"
+                class="btn-card-action"
+                data-dialog-type="identity"
+                data-dialog-id="designer"
+              >
+                <span>Read Perspective</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="identity-card css3d-card reveal-up">
+            <div class="identity-card__surface">
+              <span class="identity-card__num">04</span>
+              <h3 class="identity-card__title">Innovator</h3>
+              <p class="identity-card__summary">Reimagining how people experience technology, storytelling, and collaboration.</p>
+              <button
+                type="button"
+                class="btn-card-action"
+                data-dialog-type="identity"
+                data-dialog-id="innovator"
+              >
+                <span>Read Perspective</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 09 — WORK THAT SPEAKS -->
+    <section
+      id="chapter-09"
+      class="chapter chapter--showcase"
+      data-chapter="9"
+      data-title="Work That Speaks"
+      data-stage="Proof"
+      aria-labelledby="ch09-title"
+    >
+      <div class="chapter-inner">
+        <div class="chapter-header-row">
+          <div>
+            <div class="chapter-meta reveal-up">
+              <span class="chapter-num">Chapter 09</span>
+              <span class="chapter-stage">Proof</span>
+            </div>
+            <h2 id="ch09-title" class="chapter-headline reveal-up">
+              LET THE WORK TELL THE STORY.
+            </h2>
+          </div>
+          <p class="chapter-lead chapter-lead--compact reveal-up">
+            Credibility lives in tangible execution. Inspect editable sample showcase slots structured for real Cre8TechIN work.
+          </p>
+        </div>
+
+        <p class="placeholder-note reveal-up">
+          Sample Showcase Entries (Replaceable Placeholders): No verified portfolio items or outcome claims were supplied in the project report; these entries demonstrate layout and interaction.
+        </p>
+
+        <div class="showcase-layout" data-css3d-group>
+          <article class="showcase-card showcase-card--featured css3d-card reveal-up">
+            <div class="showcase-card__media">
+              <img
+                src="./assets/images/project-01.svg"
+                alt="Geometric architectural blueprint diagram representing Sample Showcase 01"
+                width="640"
+                height="400"
+                loading="lazy"
+              >
+            </div>
+            <div class="showcase-card__content">
+              <div class="showcase-card__meta">
+                <span class="tag-pill">Sample Entry 01 &bull; Spatial Storytelling</span>
+              </div>
+              <h3>Orbital Narrative Study</h3>
+              <p>
+                A configurable showcase slot demonstrating editorial typography paired with synchronized 3D geometric progression.
+              </p>
+              <div class="showcase-card__actions">
+                <button
+                  type="button"
+                  class="btn-card-action"
+                  data-dialog-type="project"
+                  data-dialog-id="orbital-narrative"
+                >
+                  <span>Project Details</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <div class="showcase-secondary-col">
+            <article class="showcase-card css3d-card reveal-up">
+              <div class="showcase-card__media showcase-card__media--compact">
+                <img
+                  src="./assets/images/project-02.svg"
+                  alt="Connected node network diagram representing Sample Showcase 02"
+                  width="640"
+                  height="400"
+                  loading="lazy"
+                >
+              </div>
+              <div class="showcase-card__content">
+                <span class="tag-pill">Sample Entry 02 &bull; Network Visuals</span>
+                <h3>Constellation Graph Demo</h3>
+                <p>
+                  Placeholder case entry illustrating real-time node topology and clean semantic metadata structure.
+                </p>
+                <div class="showcase-card__actions">
+                  <button
+                    type="button"
+                    class="btn-card-action"
+                    data-dialog-type="project"
+                    data-dialog-id="constellation-graph"
+                  >
+                    <span>Project Details</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="showcase-card css3d-card reveal-up">
+              <div class="showcase-card__media showcase-card__media--compact">
+                <img
+                  src="./assets/images/project-03.svg"
+                  alt="Editorial grid composition diagram representing Sample Showcase 03"
+                  width="640"
+                  height="400"
+                  loading="lazy"
+                >
+              </div>
+              <div class="showcase-card__content">
+                <span class="tag-pill">Sample Entry 03 &bull; Design System</span>
+                <h3>Editorial Grid Framework</h3>
+                <p>
+                  Placeholder case entry highlighting accessible card anatomy, high-contrast palettes, and static deployment readiness.
+                </p>
+                <div class="showcase-card__actions">
+                  <button
+                    type="button"
+                    class="btn-card-action"
+                    data-dialog-type="project"
+                    data-dialog-id="editorial-grid"
+                  >
+                    <span>Project Details</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 10 — THE IMPACT -->
+    <section
+      id="chapter-10"
+      class="chapter chapter--impact"
+      data-chapter="10"
+      data-title="The Impact"
+      data-stage="Proof"
+      aria-labelledby="ch10-title"
+    >
+      <div class="chapter-inner">
+        <div class="chapter-meta reveal-up">
+          <span class="chapter-num">Chapter 10</span>
+          <span class="chapter-stage">Proof</span>
+        </div>
+        <h2 id="ch10-title" class="chapter-headline reveal-up">
+          CREATION LEAVES AN IMPACT.
+        </h2>
+        <p class="chapter-lead reveal-up">
+          Lasting value comes from the habits formed while making—thinking critically, shipping thoughtful work, and growing alongside peers.
+        </p>
+        <p class="placeholder-note reveal-up">
+          Qualitative Aspirations &amp; Placeholder Impact Section: No fabricated metrics or unverified testimonials are shown. Replace with verified outcomes when available.
+        </p>
+
+        <div class="impact-matrix">
+          <article class="impact-cell reveal-up">
+            <span class="impact-cell__label">Theme 01</span>
+            <h3>Learning by Creating</h3>
+            <p>Understanding deepens when concepts leave the page and become interactive artifacts tested in real environments.</p>
+          </article>
+          <article class="impact-cell reveal-up">
+            <span class="impact-cell__label">Theme 02</span>
+            <h3>Developing Ideas</h3>
+            <p>Disciplined iteration turns early curiosity into clear, intentional solutions with structural integrity.</p>
+          </article>
+          <article class="impact-cell reveal-up">
+            <span class="impact-cell__label">Theme 03</span>
+            <h3>Sharing Work</h3>
+            <p>Presenting projects openly invites constructive feedback, builds confidence, and leaves visible proof of craft.</p>
+          </article>
+          <article class="impact-cell reveal-up">
+            <span class="impact-cell__label">Theme 04</span>
+            <h3>Creative Collaboration</h3>
+            <p>Building together multiplies perspective—turning personal ambition into shared momentum.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 11 — YOUR NEXT CHAPTER -->
+    <section
+      id="chapter-11"
+      class="chapter chapter--next"
+      data-chapter="11"
+      data-title="Your Next Chapter"
+      data-stage="Enrollment"
+      aria-labelledby="ch11-title"
+    >
+      <div class="chapter-inner chapter-inner--next">
+        <div class="next-content">
+          <div class="chapter-meta reveal-up">
+            <span class="chapter-num">Chapter 11</span>
+            <span class="chapter-stage">Enrollment</span>
+          </div>
+          <h2 id="ch11-title" class="chapter-headline chapter-headline--monumental reveal-up">
+            THE NEXT CHAPTER IS YOURS.
+          </h2>
+          <p class="chapter-lead reveal-up">
+            Every element explored across the journey—question, structure, collaboration, and craft—now returns in complete equilibrium.
+          </p>
+          <div class="next-actions reveal-up">
+            <a href="#chapter-12" class="btn-primary">
+              <span>Continue to Final Chapter</span>
+              <span class="btn-arrow" aria-hidden="true">&#8595;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 12 — BEGIN CREATING -->
+    <section
+      id="chapter-12"
+      class="chapter chapter--closing"
+      data-chapter="12"
+      data-title="Begin Creating"
+      data-stage="Enrollment"
+      aria-labelledby="ch12-title"
+    >
+      <div class="chapter-inner chapter-inner--closing">
+        <div class="closing-card">
+          <div class="chapter-meta reveal-up">
+            <span class="chapter-num">Chapter 12</span>
+            <span class="chapter-stage">Enrollment</span>
+          </div>
+          <h2 id="ch12-title" class="chapter-headline chapter-headline--monumental reveal-up">
+            READY TO CRE8?
+          </h2>
+          <p class="chapter-lead reveal-up">
+            The narrative concludes where real creation starts. Step forward with curiosity, intention, and your own perspective.
+          </p>
+          <div class="closing-actions reveal-up">
+            <button type="button" class="btn-primary" id="primary-enrollment-btn">
+              <span>Explore Opportunities</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <button type="button" class="btn-secondary" id="closing-chapters-btn">
+              <span>Revisit Chapters</span>
+            </button>
+          </div>
+          <p class="placeholder-note closing-placeholder-note reveal-up">
+            Configurable Destination: Update <code>CRE8TECHIN_CONFIG.enrollmentUrl</code> in <code>dist/app.js</code> to link this action to an official Cre8TechIN page when available.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Cohesive Editorial Footer -->
+  <footer class="site-footer" aria-label="Cre8TechIN Footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark__text">Cre8TechIN</span>
+        <p class="footer-tagline">
+          A 12-chapter, scroll-driven 3D web experience guiding visitors from curiosity to creation, belonging, proof, and enrollment.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Narrative stages">
+        <h2 class="footer-heading">Journey</h2>
+        <ul>
+          <li><a href="#chapter-01">01 &ndash; 02 Curiosity</a></li>
+          <li><a href="#chapter-03">03 &ndash; 06 Creation</a></li>
+          <li><a href="#chapter-07">07 &ndash; 08 Belonging</a></li>
+          <li><a href="#chapter-09">09 &ndash; 10 Proof</a></li>
+          <li><a href="#chapter-11">11 &ndash; 12 Enrollment</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-meta">
+        <h2 class="footer-heading">Organization Info (Placeholder)</h2>
+        <p class="footer-placeholder">
+          Official contact, program schedule, and enrollment links can be inserted here once supplied.
+        </p>
+        <button type="button" class="btn-top" id="back-to-top-btn">
+          <span>Back to Top</span>
+          <span aria-hidden="true">&#8593;</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="footer-year"></span> Cre8TechIN Experience. Static-ready architecture powered by Three.js, GSAP, and Anime.js.</p>
+    </div>
+  </footer>
+
+  <!-- Expandable 12-Chapter Navigation Native Dialog -->
+  <dialog id="chapter-nav-dialog" class="chapter-dialog" aria-labelledby="chapter-nav-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">Narrative Index</p>
+          <h2 id="chapter-nav-title" class="dialog-title">All 12 Chapters</h2>
+        </div>
+        <button type="button" class="btn-icon-close" data-close-dialog aria-label="Close chapter navigation">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <nav aria-label="Chapter index">
+        <ol class="chapter-nav-list" id="chapter-nav-list">
+          <li><a href="#chapter-01" class="chapter-nav-link" data-nav-chapter="1"><span class="nav-num">01</span><span class="nav-name">The Arrival</span><span class="nav-stage">Curiosity</span></a></li>
+          <li><a href="#chapter-02" class="chapter-nav-link" data-nav-chapter="2"><span class="nav-num">02</span><span class="nav-name">The Spark</span><span class="nav-stage">Curiosity</span></a></li>
+          <li><a href="#chapter-03" class="chapter-nav-link" data-nav-chapter="3"><span class="nav-num">03</span><span class="nav-name">Break the Ordinary</span><span class="nav-stage">Curiosity &rarr; Creation</span></a></li>
+          <li><a href="#chapter-04" class="chapter-nav-link" data-nav-chapter="4"><span class="nav-num">04</span><span class="nav-name">The Creative Process</span><span class="nav-stage">Creation</span></a></li>
+          <li><a href="#chapter-05" class="chapter-nav-link" data-nav-chapter="5"><span class="nav-num">05</span><span class="nav-name">From Concept to Creation</span><span class="nav-stage">Creation</span></a></li>
+          <li><a href="#chapter-06" class="chapter-nav-link" data-nav-chapter="6"><span class="nav-num">06</span><span class="nav-name">The Workshop</span><span class="nav-stage">Creation</span></a></li>
+          <li><a href="#chapter-07" class="chapter-nav-link" data-nav-chapter="7"><span class="nav-num">07</span><span class="nav-name">Find Your People</span><span class="nav-stage">Belonging</span></a></li>
+          <li><a href="#chapter-08" class="chapter-nav-link" data-nav-chapter="8"><span class="nav-num">08</span><span class="nav-name">Your Creative Identity</span><span class="nav-stage">Belonging</span></a></li>
+          <li><a href="#chapter-09" class="chapter-nav-link" data-nav-chapter="9"><span class="nav-num">09</span><span class="nav-name">Work That Speaks</span><span class="nav-stage">Proof</span></a></li>
+          <li><a href="#chapter-10" class="chapter-nav-link" data-nav-chapter="10"><span class="nav-num">10</span><span class="nav-name">The Impact</span><span class="nav-stage">Proof</span></a></li>
+          <li><a href="#chapter-11" class="chapter-nav-link" data-nav-chapter="11"><span class="nav-num">11</span><span class="nav-name">Your Next Chapter</span><span class="nav-stage">Enrollment</span></a></li>
+          <li><a href="#chapter-12" class="chapter-nav-link" data-nav-chapter="12"><span class="nav-num">12</span><span class="nav-name">Begin Creating</span><span class="nav-stage">Enrollment</span></a></li>
+        </ol>
+      </nav>
+    </div>
+  </dialog>
+
+  <!-- Detail Native Dialog (Artifacts, Creative Identity, Sample Projects, Configurable Enrollment Notice) -->
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-dialog-title">
+    <div class="dialog-shell dialog-shell--detail">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow" id="detail-dialog-eyebrow">Details</p>
+          <h2 id="detail-dialog-title" class="dialog-title">Detail Title</h2>
+        </div>
+        <button type="button" class="btn-icon-close" data-close-dialog aria-label="Close details dialog">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="detail-dialog__body" id="detail-dialog-body"></div>
+      <div class="detail-dialog__footer" id="detail-dialog-footer"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

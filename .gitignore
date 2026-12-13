@@ -1,0 +1,27 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & Temp
+*.log
+npm-debug.log*
+.tmp/
+
+# Node (not required at runtime)
+node_modules/
+
+# Environment
+.env
+.env.local
+
+
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
